@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tower Defense</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="start-screen">
+    <h1>Tower Defense</h1>
+    <p>Select Difficulty</p>
+    <div class="diff-buttons">
+      <button class="diff-btn" data-diff="easy">Easy</button>
+      <button class="diff-btn" data-diff="medium">Medium</button>
+      <button class="diff-btn" data-diff="hard">Hard</button>
+      <button class="diff-btn" data-diff="insane">Insane</button>
+      <button class="diff-btn" data-diff="impossible">Impossible</button>
+    </div>
+    <div id="crate-buttons">
+      <button class="crate-btn" data-crate="basic">Basic Crate</button>
+      <button class="crate-btn" data-crate="advanced">Advanced Crate</button>
+      <button class="crate-btn" data-crate="elite">Elite Crate</button>
+    </div>
+    <div style="margin-top:26px;">
+      <button id="inventoryBtn" class="crate-btn" style="width:100%;">Inventory</button>
+    </div>
+  </div>
+
+  <div id="crate-basic-screen" class="hidden crate-screen">
+    <h2>Basic Crate</h2>
+    <p id="unitsDisplay">Units: <span id="unitsCount">0</span></p>
+    <button id="getUnitsBtn">Open Basic Crate</button>
+    <button id="getUnits10Btn">Open 10</button>
+    <button id="getUnits100Btn">Open 100</button>
+    <div id="notifyArea"></div>
+    <div id="crateResults">
+      <p>Last Unit: <strong id="lastUnit" class="rarity-common">None</strong></p>
+      <ul id="unitLog"></ul>
+    </div>
+    <p style="font-size:12px;opacity:0.75;margin-top:10px;">
+      Rarities: <span class="rarity-common">Common</span>, <span class="rarity-uncommon">Uncommon</span>, <span class="rarity-rare">Rare</span>, <span class="rarity-epic">Epic</span>, <span class="rarity-godly">Godly</span>, <span class="rarity-exclusive">Exclusive</span> (none in this crate)
+    </p>
+    <button class="backBtn" data-back="start">Back</button>
+  </div>
+
+  <div id="crate-advanced-screen" class="hidden crate-screen">
+    <h2>Advanced Crate</h2>
+    <p id="unitsDisplay">Units: <span id="unitsCount">0</span></p>
+    <button id="advOpenBtn">Open Advanced Crate</button>
+    <button id="advOpen10Btn">Open 10</button>
+    <button id="advOpen100Btn">Open 100</button>
+    <div id="advNotifyArea"></div>
+    <div id="advCrateResults">
+      <p>Last Unit: <strong id="advLastUnit" class="rarity-common">None</strong></p>
+      <ul id="advUnitLog"></ul>
+    </div>
+    <button class="backBtn" data-back="start">Back</button>
+  </div>
+
+  <div id="crate-elite-screen" class="hidden crate-screen">
+    <h2>Elite Crate</h2>
+    <button id="eliteOpen10Btn">Open 10</button>
+    <button class="backBtn" data-back="start">Back</button>
+  </div>
+
+  <div id="inventory-screen" class="hidden crate-screen">
+    <h2>Inventory</h2>
+    <ul id="inventoryList"></ul>
+    <button class="backBtn" data-back="start">Back</button>
+  </div>
+
+  <div id="game-screen" class="hidden">
+    <div id="hud">
+      <span>Difficulty: <strong id="diffLabel"></strong></span>
+      <span>Lives: <strong id="livesDisplay"></strong></span>
+      <span>Money: <strong id="moneyDisplay"></strong></span>
+      <button id="startWaveBtn" disabled>Start Wave</button>
+      <div id="speedControls" style="display:inline-block;margin-left:10px;">
+        <button id="speed1Btn" class="speed-btn active">x1</button>
+        <button id="speed2Btn" class="speed-btn">x2</button>
+        <button id="speed3Btn" class="speed-btn">x3</button>
+      </div>
+      <button id="skipWaveBtn" disabled style="margin-left:6px;display:none;">Skip</button>
+      <button id="menuBtn">Menu</button>
+    </div>
+    <div id="sidebar">
+      <h3>Towers</h3>
+      <button class="tower-btn" data-type="basic" data-cost="50">Basic (50)</button>
+      <button class="tower-btn" data-type="slow" data-cost="70">Slow (70)</button>
+      <button class="tower-btn" data-type="aoe" data-cost="100">AoE (100)</button>
+      <p>Click a tower button, then click map (not path) to place.</p>
+    </div>
+    <canvas id="gameCanvas" width="900" height="600"></canvas>
+  </div>
+
+  <div id="overlay" class="hidden">
+    <div id="messageBox">
+      <h2 id="endTitle"></h2>
+      <button id="playAgainBtn">Play Again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
